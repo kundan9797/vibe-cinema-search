@@ -1,0 +1,11 @@
+.git
+.env
+venv
+.venv
+__pycache__
+*.pyc
+frontend/node_modules
+frontend/dist
+wiki_movie_plots_deduped.csv
+archive
+index.html

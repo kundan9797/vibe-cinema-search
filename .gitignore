@@ -18,4 +18,4 @@ frontend/dist/
 # Large raw dataset & legacy scratch files
 wiki_movie_plots_deduped.csv
 archive/
-index.html
+/index.html

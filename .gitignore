@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+
+# IDE / OS
+.vscode/
+.DS_Store
+
+# Large raw dataset & legacy scratch files
+wiki_movie_plots_deduped.csv
+archive/
+index.html

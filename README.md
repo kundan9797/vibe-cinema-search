@@ -63,13 +63,19 @@ python sync_tmdb_2026.py
 
 ## Deployment
 
-### Option A: Single-Container Full-Stack (Hugging Face Spaces / Railway / Render)
+### Option A: Full-Stack on Vercel (`Dockerfile.vercel`)
 
-The included `Dockerfile` builds `frontend/dist`, pre-caches the `BAAI/bge-small-en-v1.5` ONNX model (~600 MB runtime RAM), and serves both the React app and FastAPI backend from a single URL.
+Vercel automatically detects `Dockerfile.vercel` at the repository root and deploys both the built React frontend and the FastAPI + FastEmbed backend together on Fluid Compute (2 GB RAM on Hobby):
 
-- **Recommended free host**: **Hugging Face Spaces (Docker SDK, 16 GB RAM free)** — add `TMDB_READ_TOKEN` as a Space Secret.
+1. Push this repository to GitHub.
+2. Import the repository in Vercel (Framework Preset: **Other** / automatic `Dockerfile.vercel` detection).
+3. Add `TMDB_READ_TOKEN` under **Project Settings → Environment Variables**.
 
-### Option B: Split Deployment (Vercel Frontend + Docker Backend)
+### Option B: Single-Container on Hugging Face Spaces / Railway (`Dockerfile`)
+
+The included `Dockerfile` builds `frontend/dist`, pre-caches the `BAAI/bge-small-en-v1.5` ONNX model (~612 MB runtime RAM), and serves both the React app and FastAPI backend on port `7860` (`16 GB RAM` free on Hugging Face Spaces Docker SDK). Add `TMDB_READ_TOKEN` as a Space Secret.
+
+### Option C: Split Deployment (Vercel Frontend + Docker Backend)
 
 1. Deploy the Docker backend on Hugging Face Spaces, Railway, or Render (1 GB+ RAM recommended).
 2. Deploy `frontend/` to **Vercel** (Root Directory: `frontend`) and set environment variable:

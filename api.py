@@ -35,8 +35,12 @@ def load_poster_cache() -> dict:
 
 
 def save_poster_cache(cache: dict) -> None:
-    with open(POSTER_CACHE_FILE, "w", encoding="utf-8") as f:
-        json.dump(cache, f, ensure_ascii=False, indent=2)
+    try:
+        with open(POSTER_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(cache, f, ensure_ascii=False, indent=2)
+    except OSError:
+        # Container / serverless filesystems may be read-only outside /tmp
+        pass
 
 
 def load_index_into_state() -> None:
